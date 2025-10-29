@@ -1,388 +1,192 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diagrama - Ética en IA</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            overflow: hidden;
-            font-family: Arial, sans-serif;
-        }
-        #controls {
-            position: fixed;
-            top: 10px;
-            right: 10px;
-            z-index: 1000;
-            background: white;
-            padding: 10px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-        }
-        .btn {
-            margin: 5px;
-            padding: 8px 15px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            background: #667eea;
-            color: white;
-            font-weight: bold;
-        }
-        .btn:hover {
-            background: #5568d3;
-        }
-        #diagram-wrapper {
-            width: 100vw;
-            height: 100vh;
-            overflow: auto;
-            cursor: grab;
-        }
-        #diagram-wrapper:active {
-            cursor: grabbing;
-        }
-        #diagram-container {
-            transform-origin: 0 0;
-            transition: transform 0.1s;
-            padding: 50px;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tesis y Premisas – Plataforma Nacional de Talento Digital</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+  <style>
+    :root { --primary:#1e3a8a; --ink:#222; --prem:#f6f8fc; --concl:#eefbf1; --root:#1e3a8a; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Arial, sans-serif; color: var(--ink); }
+    #controls {
+      position: fixed; top: 10px; right: 10px; z-index: 1000;
+      background: #fff; padding: 10px; border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,.15);
+      display:flex; gap:6px; flex-wrap:wrap;
+    }
+    .btn {
+      border:none; border-radius:8px; padding:8px 12px; cursor:pointer;
+      background: var(--primary); color:#fff; font-weight:600;
+    }
+    .btn:hover { filter: brightness(.95); }
+    #diagram-wrapper {
+      width:100vw; height:100vh; overflow:auto; cursor:grab; background:#fff;
+    }
+    #diagram-wrapper:active { cursor:grabbing; }
+    #diagram-container { transform-origin: 0 0; transition: transform .1s; padding: 36px; min-width: 1100px; }
+    .legend {
+      position: fixed; left: 10px; bottom: 10px; z-index: 900;
+      background:#fff; border-radius:10px; padding:10px 12px; font-size:12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,.12);
+    }
+    .legend b { color: var(--primary); }
+    /* Mejor ancho/flujo de texto en Mermaid */
+    .mermaid .node rect, .mermaid .node .label foreignObject { max-width: 520px; }
+  </style>
 </head>
 <body>
-    <div id="controls">
-        <button class="btn" onclick="zoomIn()">🔍 Zoom +</button>
-        <button class="btn" onclick="zoomOut()">🔍 Zoom -</button>
-        <button class="btn" onclick="resetZoom()">↺ Reset</button>
-    </div>
-    
-    <div id="diagram-wrapper">
-        <div id="diagram-container">
-            <div class="mermaid">
-graph TD
-    REF["<b>La ética en inteligencia artificial<br/>desde la perspectiva del derecho</b>"]
-    
-    REF --> REF_BIBLIO["<b>REFERENCIA</b><br/>Zabala Leal, T. D. (2021).<br/>La ética en inteligencia artificial desde<br/>la perspectiva del Derecho.<br/>Via Inveniendi Et Iudicandi, 16(2).<br/>https://doi.org/10.15332/19090528.6785"]
-    
-    REF --> AUTOR["<b>AUTORA</b>"]
-    AUTOR --> A1["<b>Nombre:</b> Tatiana Dulima Zabala Leal"]
-    A1 --> A2["<b>País:</b> Colombia"]
-    A2 --> A3["<b>Educación:</b> Magíster en Derecho Comercial<br/>y Contratos Internacionales<br/>Candidata a doctora en Derecho empresarial"]
-    A3 --> A4["<b>Afiliación:</b> Institución Universitaria<br/>Politécnico Grancolombiano<br/>Grupo de Investigación Derecho,<br/>Sociedad e Industrias Creativas"]
-    
-    REF --> INTRO["<b>INTRODUCCIÓN</b>"]
-    INTRO --> I1["<b>1. Contexto de la Unión Europea</b><br/>Legislación internacional:<br/>tratados, acuerdos y convenios UE<br/>Axiomas no apropiados por doctrina<br/>nacional e internacional"]
-    I1 --> I2["<b>2. Estado de la investigación</b><br/>Última década: múltiples estudios<br/>Comunidades: científicas,<br/>empresariales y académicas<br/>Enfoque en aspectos técnicos<br/>y funcionamiento cotidiano"]
-    I2 --> I3["<b>3. Aplicaciones cotidianas</b><br/>IA presente en actos simples:<br/>escuchar música, cuentas virtuales,<br/>smart contracts, blockchain,<br/>tokens, botsourcing"]
-    I3 --> I4["<b>4. Surgimiento de temores</b><br/>Riesgos para el ser humano<br/>Ejemplo paradigmático:<br/>vehículos autónomos (Marín, 2019)<br/>Dilemas éticos en situaciones anormales"]
-    I4 --> I5["<b>5. Crítica al optimismo tecnológico</b><br/>No toda IA es fenómeno positivo<br/>(Martin y Freeman, 2004)<br/>Tecnología puede ser beneficiosa<br/>o nociva (Argandoña, 2019)<br/>Importancia de objetivos, diseño,<br/>participantes y riesgos"]
-    I5 --> I6["<b>6. Problemática central</b><br/>Confusión entre AUTONOMÍA<br/>y AUTOMATIZACIÓN<br/>Base de conflictos éticos actuales<br/>IA actual: sin capacidad de<br/>dar cuenta de sus actos"]
-    I6 --> I7["<b>7. Justificación de la investigación</b><br/>Importancia jurídica de<br/>responsabilidad ética<br/>Retos éticos del desarrollo de IA<br/>Necesidad de posición ética<br/>en construcción normativa"]
-    
-    REF --> TEMAS["<b>TEMAS PRINCIPALES</b>"]
-    
-    TEMAS --> T1["<b>1. CONCEPTUALIZACIÓN DE LA IA</b>"]
-    T1 --> T1A["<b>Definiciones</b><br/>(Russell y Norving, 2016)"]
-    
-    T1A --> T1A1["<b>Sistemas que simulan<br/>comportamientos humanos</b>"]
-    T1A1 --> T1A1_INFO["Test de Turing (1950)<br/>Capacidad de interactuar con humanos<br/>procesando lenguaje natural,<br/>demostrando capacidad cognitiva,<br/>razonando automáticamente y<br/>aprendiendo de la experiencia<br/>(Kurzweil, 1990)"]
-    
-    T1A --> T1A2["<b>Sistemas con procesos cognitivos<br/>similares a los humanos</b>"]
-    T1A2 --> T1A2_INFO["Bellman (1978)<br/>Modelos que automatizan<br/>procesos mentales para toma<br/>de decisiones en resolución<br/>de conflictos y rutas de aprendizaje"]
-    
-    T1A --> T1A3["<b>Sistemas que simulan<br/>procesos de razonamiento</b>"]
-    T1A3 --> T1A3_INFO["Winston (1992)<br/>Emulan procesos de pensamiento<br/>lógico y racional. Capaces de emitir<br/>conclusiones basadas en leyes<br/>universales de pensamiento lógico"]
-    
-    T1A --> T1A4["<b>Sistemas que realizan<br/>actos racionalmente</b>"]
-    T1A4 --> T1A4_INFO["Poole, Mackworth y Goebel (1998)<br/>Amplían el raciocinio más allá<br/>de leyes de la lógica<br/>Ejemplos: autonomía, paradigmas,<br/>incertidumbre, cambio"]
-    
-    T1 --> T1B["<b>Objetivos de la IA</b><br/>(Mira et ál., 1995)"]
-    
-    T1B --> T1B1["<b>Modelos conceptuales o<br/>neurociencia computacional</b>"]
-    T1B1 --> T1B1_INFO["Crean procedimientos que facilitan<br/>comprensión de procesos cognitivos<br/>Se apoyan en epistemología,<br/>neurología, psicología"]
-    
-    T1B --> T1B2["<b>Procedimiento de reescritura<br/>formal de modelos conceptuales</b>"]
-    T1B2 --> T1B2_INFO["Analiza e identifica características<br/>de procesos cognitivos humanos<br/>y animales para transcribirlos<br/>en lenguaje formal computacional"]
-    
-    T1B --> T1B3["<b>Estrategia de programación</b>"]
-    T1B3 --> T1B3_INFO["Reproducen y materializan<br/>procesos cognitivos básicos,<br/>científicos o técnicos propios<br/>de seres con inteligencia<br/>para ejecución de tareas"]
-    
-    TEMAS --> T2["<b>2. AUTONOMÍA VS AUTOMATIZACIÓN</b>"]
-    T2 --> T2DEF["<b>Definición de Autonomía:</b><br/>Capacidad de seres racionales<br/>de escoger un curso de acción<br/>libremente (EGE, 2018)<br/>Rasgo distintivo humano<br/>Relacionada con dignidad humana"]
-    T2DEF --> T2P["<b>Pregunta central:</b><br/>¿Solo los humanos son capaces<br/>de actuar de forma autónoma?"]
-    T2P --> T2DIS["<b>Distinción crítica</b><br/>(López de Mantaras, 2015)"]
+  <div id="controls">
+    <button class="btn" onclick="zoomIn()">🔍 Zoom +</button>
+    <button class="btn" onclick="zoomOut()">🔍 Zoom −</button>
+    <button class="btn" onclick="resetZoom()">↺ Reset</button>
+  </div>
 
-    T2DIS --> T2DIST["IA DÉBIL VS IA FUERTE"]
-    
-    T2DIST --> T2DEBIL["<b>IA DÉBIL</b><br/>Ordenadores diseñados y<br/>programados para realizar<br/>tareas de forma inteligente"]
-    T2DEBIL --> T2DEBIL_R["<b>Sistemas AUTOMÁTICOS</b><br/>(Existen actualmente)<br/>Operan sin supervisión humana<br/>pero SIN verdadera autonomía<br/>No dan cuenta de sus actos<br/>(Marín, 2019)"]
-    
-    T2DIST --> T2FUERTE["<b>IA FUERTE</b><br/>Permitiría replicar<br/>la inteligencia humana<br/>completa en máquinas"]
-    T2FUERTE --> T2FUERTE_R["<b>Sistemas AUTÓNOMOS</b><br/>(No existen aún)<br/>Actuarían con verdadera<br/>autonomía ética<br/>Tomarían decisiones propias"]
-    
-    TEMAS --> T3["<b>3. CONFLICTOS ÉTICOS CONCRETOS</b>"]
-    
-    T3 --> T3A["<b>Vehículos autónomos</b>"]
-    T3A --> T3A1["Dilema del tranvía digital:<br/>¿Qué vida sacrificar?<br/>¿Conductor o peatón?<br/>(Bonnefon, Sharif y Rahwan, 2016)<br/>Requiere patrones de conducta ética"]
-    
-    T3 --> T3B["<b>Privacidad</b>"]
-    T3B --> T3B1["Seguridad de datos personales<br/>Perfilado sin consentimiento<br/>Uso de información personal"]
-    
-    T3 --> T3C["<b>Manipulación</b>"]
-    T3C --> T3C1["Creación de hábitos de consumo<br/>Influencia en decisiones<br/>Intersección entre impulso<br/>y manipulación"]
-    
-    T3 --> T3D["<b>Vigilancia masiva</b>"]
-    T3D --> T3D1["Sistemas de puntuación social<br/>Monitoreo constante<br/>Pérdida de privacidad"]
-    
-    T3 --> T3E["<b>Otros conflictos</b>"]
-    T3E --> T3E1["Control humano limitado<br/>Interacción emocional<br/>Responsabilidad legal<br/>Transparencia de algoritmos"]
-    
-    TEMAS --> T4["<b>4. ACTORES E INICIATIVAS INTERNACIONALES</b>"]
-    
-    T4 --> T4A["<b>IEEE (2016)</b>"]
-    T4A --> T4A1["Primera versión del documento<br/>de políticas sobre ética en diseño<br/>Consultados 250+ líderes de opinión"]
-    
-    T4 --> T4B["<b>ITU (2017)</b>"]
-    T4B --> T4B1["Organiza cumbres internacionales<br/>'All for Good'<br/>Producción de documentos relevantes"]
-    
-    T4 --> T4C["<b>ACM (2017)</b>"]
-    T4C --> T4C1["Conferencias sobre IA,<br/>ética y sociedad<br/>Nació la Alianza sobre IA (2018)<br/>7 principios fundamentales<br/>80+ entidades públicas y privadas"]
-    
-    T4 --> T4D["<b>Future of Life Institute (2015)</b>"]
-    T4D --> T4D1["Movilizaciones para evitar<br/>uso excesivo de IA<br/>en producción de armas"]
-    
-    T4 --> T4E["<b>European Group on Ethics (EGE, 2018)</b>"]
-    T4E --> T4E_TITLE["<b>Cuestiones clave planteadas:</b>"]
-    T4E_TITLE --> T4E1["Control humanoAutonomía<br/>artificial<br/>Interacción emocional<br/>Responsabilidad<br/>Rediseño institucional<br/>impulso y manipulación<br/>Transparencia<br/>puntuación social<br/>Perfilado humano<br/>Vigilancia masiva<br/>"]
-   
-    T4 --> T4F["<b>Unión Europea</b>"]
-    T4F --> T4F1["Adaptación de Carta de<br/>Derechos Fundamentales<br/>Para conseguir IA confiable y ética"]
-    
-    TEMAS --> T5["<b>5. CONCEPTOS COMPLEMENTARIOS</b>"]
-    
-    T5 --> T5A["<b>Transhumanismo</b>"]
-    T5A --> T5A_DEF["Mecanismo para mejorar<br/>la vida y desempeño humano<br/>Transformación de condición humana<br/>mediante tecnologías que disminuyan<br/>envejecimiento y aumenten<br/>capacidades intelectuales, físicas<br/>y psicológicas (Russell y Cohn, 2012)"]
-    
-    T5 --> T5B["<b>Bioética</b>"]
-    T5B --> T5B_DEF["Debe partir del respeto<br/>a la dignidad humana<br/>Protección de derechos fundamentales<br/>Implicaciones de IA para<br/>manipular capacidades humanas"]
-    
-    T5 --> T5C["<b>Digitalización del derecho</b>"]
-    T5C --> T5C_DEF["Aplicación de ética en proceso<br/>de digitalización jurídica<br/>Impacto y funcionalidad<br/>de la ética en el derecho digital"]
-    
-    T5 --> T5D["<b>Tecnologías asociadas</b>"]
-    T5D --> T5D_DEF["Smart contracts<br/>Blockchain<br/>Tokens<br/>Botsourcing<br/>Algoritmos y heurística"]
-    
-    T5 --> T5E["<b>Biohacking</b>"]
-    T5E --> T5E_DEF["Aplicación de ciencia para<br/>introducir tecnología al cuerpo humano<br/>Fines: diagnóstico, curar o<br/>mejorar atributos humanos"]
-    
-    REF --> METODO["<b>METODOLOGÍA</b>"]
-    METODO --> M1["<b>Tipo de estudio</b><br/>Cualitativo exploratorio<br/>(Hernández et ál., 2010)<br/>(Ato, López y Benavente, 2013)"]
-    M1 --> M1A["Instrumento: Entrevista<br/>semiestructurada para recoger<br/>percepción de participantes"]
-    
-    METODO --> M2["<b>Participantes</b><br/>10 expertos<br/>Muestreo no probabilístico<br/>e intencional"]
-    M2 --> M2A["Perfil: 100% hombres<br/>30-35 años (65%)<br/>Ingeniería Electrónica (50%)<br/>Empresas: B-Yond, Oracle,<br/>Huawei, Microsoft, IBM"]
-    M2A --> M2B["Áreas de especialidad:<br/>Big data, automatización,<br/>modelos de predicción,<br/>biomecánica, telemática,<br/>desarrollo telecomunicaciones"]
-    
-    METODO --> M3["<b>Técnicas e instrumentos</b><br/>Entrevistas semiestructuradas<br/>Guía con preguntas sobre<br/>categorías de investigación"]
-    M3 --> M3A["Validación: Evaluada por jueces<br/>en pertinencia, redacción<br/>y coherencia"]
-    
-    METODO --> M4["<b>Procedimiento</b><br/>Entrevistas en domicilio<br/>de participantes<br/>Consentimiento informado previo"]
-    M4 --> M4A["Grabación en audio<br/>Transcripción completa<br/>Codificación: abierta, axial<br/>y selectiva en Atlas.ti 8"]
-    
-    METODO --> M5["<b>Consideraciones éticas</b><br/>Resolución 8430 de 1993<br/>Ley 1090 de 2006"]
-    M5 --> M5A["Información sobre objetivos,<br/>destinación de resultados,<br/>riesgos de participación<br/>Verificación de cumplimiento<br/>de normas éticas"]
-    
-    REF --> RESULT["<b>RESULTADOS</b>"]
-    RESULT --> R1["<b>Principios éticos aplicados a IA</b><br/>Deben girar alrededor de situaciones<br/>entre robots, máquinas inteligentes<br/>y su interacción con humanos,<br/>sociedad y medio ambiente"]
-    
-    RESULT --> R2["<b>Dependencia de máquinas</b><br/>Expertos: aplicaciones de IA<br/>aún muy limitadas intelectualmente<br/>NO hay aprendizaje automático real<br/>Requieren entrenamiento previo<br/>Miedo influenciado por<br/>ciencia ficción"]
-    
-    RESULT --> R3["<b>Sustitución laboral</b><br/>Temor a reemplazo de personas<br/>por máquinas en sector productivo<br/>Reducción de costos salariales<br/>y seguridad social<br/>Población trabajadora<br/>vulnerable en riesgo"]
-    
-    RESULT --> R4["<b>Responsabilidad y límites</b><br/>IA llega hasta donde<br/>su creador pone límites<br/>Necesidad de acotar 'libertad'<br/>desde el principio<br/>Falta de seguridad jurídica"]
-    
-    RESULT --> R5["<b>Responsabilidad de programadores</b><br/>Diseñadores deben conservar<br/>principios éticos: antes, durante<br/>y después del desarrollo<br/>Regla principal: NO perjudicar,<br/>NO herir, NO engañar"]
-    
-    RESULT --> R6["<b>Transhumanismo y bioética</b><br/>Aceptación mayoritaria de expertos<br/>Mejorar raza humana mediante<br/>tecnología (física e intelectualmente)<br/>Integración plena a tecnología<br/>en capacidades lógicas,<br/>físicas y psicológicas"]
-    
-    RESULT --> R7["<b>Autonomía según expertos</b><br/>Capacidad humana de legislarse<br/>a sí mismo (Vargas, 2018)<br/>Relacionada con dignidad humana<br/>Actividad netamente humana<br/>Rechazo: productos de IA<br/>NO pueden ser autónomos"]
-    
-    REF --> DISCUSION["<b>DISCUSIÓN</b>"]
-    
-    DISCUSION --> D1["<b>Vanguardia de la UE</b><br/>Alto desarrollo tecnológico<br/>Altos estándares de derechos<br/>fundamentales (Cotino, 2019)<br/>Ofrece principios de ética<br/>específica para IA"]
-    
-    DISCUSION --> D2["<b>Axiomas principales</b><br/>Derechos fundamentales y dignidad<br/>Dignidad como presupuesto de<br/>derechos fundamentales"]
-    D2 --> D2_LIST["<b>Vulneración de garantías:</b>"]
-    D2_LIST --> D2A["Derecho al trabajo"]
-    D2A --> D2B["Derecho al mínimo vital"]
-    D2B --> D2C["Derecho a la privacidad"]
-    D2C --> D2D["Libertad profesional"]
-    
-    DISCUSION --> D3["<b>Cuatro principios básicos (UE)</b>"]
-    
-    D3 --> D3A["<b>1. Justicia</b>"]
-    D3A --> D3A_INFO["Beneficencia y no maleficencia<br/>Desarrollo para bien común<br/>Beneficio de toda humanidad<br/>Prosperidad y sostenibilidad"]
-    
-    D3 --> D3B["<b>2. Autonomía/Acción humana</b>"]
-    D3B --> D3B_INFO["Humano cede voluntariamente<br/>parte de decisión a máquinas<br/>Promover independencia humana<br/>Restricciones a autonomía de IA<br/>Reversibilidad (Floridi et ál., 2018)"]
-    
-    D3 --> D3C["<b>3. Supervisión humana</b>"]
-    D3C --> D3C_INFO["Relación proporcional entre<br/>autonomía e impacto social<br/>Mayor control = mayor auditoría<br/>Posibilidad de desviar decisiones<br/>de máquinas"]
-    
-    D3 --> D3D["<b>4. Explicabilidad y transparencia</b>"]
-    D3D --> D3D_INFO["Necesidad de entender y pedir cuentas<br/>Identificar funcionamiento y<br/>responsabilidad<br/>Procesos transparentes<br/>Auditabilidad (Cotino, 2019)"]
-    
-    DISCUSION --> D4["<b>Propuesta: Código de Ética</b><br/>(Parlamento Europeo, 2017)"]
-    D4 --> D4_LIST["<b>Axiomas incluidos:</b>"]
-    D4_LIST --> D4A["Evitar conflictos de intereses"]
-    D4A --> D4B["Acreditar competencia<br/>y experiencia desarrolladores"]
-    D4B --> D4C["Independencia y transparencia"]
-    D4C --> D4D["Rendición de cuentas"]
-    D4D --> D4E["Carácter multidisciplinar<br/>(incluir formación filosófica,<br/>ética o jurídica)"]
-    
-    DISCUSION --> D5["<b>Situación en Colombia</b><br/>NO se refuerzan principios éticos<br/>desde educación<br/>Derecho y ética han dejado<br/>de lado nuevas tecnologías<br/>A diferencia de UE:<br/>falta interés social, institucional<br/>y doctrinal"]
-    
-    DISCUSION --> D6["<b>Vacíos normativos</b><br/>No hay bases normativas<br/>para solución de conflictos<br/>derivados de IA<br/>Necesidad de propuestas<br/>regulatorias concretas<br/>Ética aplicada exclusivamente a IA"]
-    
-    DISCUSION --> D7["<b>Definiciones necesarias</b><br/>¿Son sujetos o no?<br/>¿Atributos de personalidad?<br/>¿Nivel respecto al humano?<br/>¿Límites de funcionamiento?<br/>¿Cognición y razonamiento?<br/>¿Autonomía o automatización?<br/>¿Derecho a libertad?<br/>¿Responsabilidad civil/penal?"]
-    
-    REF --> CONCLUSIONES["<b>CONCLUSIONES</b>"]
-    
-    CONCLUSIONES --> C1["<b>Necesidad de códigos de ética</b><br/>Prevenir mala praxis<br/>Evitar monopolio tecnológico<br/>Prohibir uso armamentista<br/>Limitar alcance en datos personales<br/>Prevenir cláusulas abusivas<br/>Evitar abuso posición dominante"]
-    
-    CONCLUSIONES --> C2["<b>Autonomía exclusiva humana</b><br/>Derivada de la libertad<br/>Exclusiva del ser humano<br/>Único sujeto con autodeterminación<br/>gracias a capacidad de raciocinio<br/>IA: automatización, NO autonomía<br/>IA: capacidad cognitiva,<br/>pero SIN conciencia o razón"]
-    
-    CONCLUSIONES --> C3["<b>Código de ética debe basarse en:</b><br/>Protección dignidad humana<br/>Derechos fundamentales<br/>Justicia, paz<br/>Autonomía exclusiva humana<br/>Supervisión de comportamiento IA<br/>Transparencia y aplicabilidad"]
-    
-    CONCLUSIONES --> C4["<b>Axiomas a seguir:</b><br/>Mitigación de conflictos<br/>Acreditación idoneidad desarrolladores<br/>Transparencia y honestidad<br/>Contexto interdisciplinar:<br/>moral, ético, sociológico,<br/>filosófico, psicológico, legal<br/>(Aristizábal, 2019)"]
-    
-    CONCLUSIONES --> C5["<b>Transformación académica</b><br/>Profesional digital con habilidades:<br/>Alfabetismo digital<br/>Conocimiento especializado industria<br/>Inteligencia emocional<br/>Mentalidad emprendedora<br/>Competencias interdisciplinares<br/>Habilidades de gestión<br/>Conocimiento estratégico mercados"]
-    
-    CONCLUSIONES --> C6["<b>Cambio de paradigma jurídico</b><br/>Abogados entrenados para:<br/>pensar, escribir, reducir riesgos<br/>Diseño futuro requiere:<br/>hacer, construir, asumir riesgos<br/>Innovación: prueba y error<br/>Mentalidad siglo XIX vs<br/>necesidades siglo XXI"]
-    
-    REF --> PELICULA["<b>RELACIÓN CON PELÍCULA</b><br/>(Ghost in the Shell)"]
-    
-    PELICULA --> P0["<b>Vacíos legislativos comunes</b>"]
-    
-    P0 --> P1["<b>Película vs Artículo:</b>"]
-    P1 --> P1A["<b>Película plantea:</b>"]
-    P1A --> P1A1["¿Cuándo dejamos de ser humanos<br/>al modificar cuerpo con<br/>prótesis digitales?"]
-    P1A1 --> P1A2["¿Hasta qué punto IA con<br/>consciencia y autonomía<br/>sería sujeto de derecho?"]
-    
-    P1 --> P1B["<b>Artículo plantea:</b>"]
-    P1B --> P1B1["¿Quién es responsable de daños<br/>causados por IA en caso de fallo?"]
-    P1B1 --> P1B2["En decisiones de vida o muerte,<br/>¿quién tiene prioridad para<br/>ser salvado por IA?"]
-    
-    PELICULA --> P2["<b>Riesgos y peligros identificados</b>"]
-    
-    P2 --> P2A["<b>Película aborda:</b>"]
-    P2A --> P2A1["Hackeo de humanos cyborgs"]
-    P2A1 --> P2A2["Vulnerabilidad de modificaciones<br/>corporales digitales"]
-    P2A2 --> P2A3["Pérdida de identidad humana"]
-    
-    P2 --> P2B["<b>Artículo enfoca:</b>"]
-    P2B --> P2B1["Uso poco ético o inadecuado<br/>de tecnologías emergentes"]
-    P2B1 --> P2B2["Desarrollo armamentístico con IA"]
-    P2B2 --> P2B3["Posible monopolización de IA"]
-    P2B3 --> P2B4["Riesgos de concentración<br/>de poder tecnológico"]
-    
-    style REF fill:#667eea,stroke:#333,stroke-width:3px,color:#fff
-    style REF_BIBLIO fill:#9c27b0,stroke:#333,stroke-width:2px,color:#fff
-    style AUTOR fill:#764ba2,stroke:#333,stroke-width:2px,color:#fff
-    style TEMAS fill:#764ba2,stroke:#333,stroke-width:2px,color:#fff
-    style INTRO fill:#764ba2,stroke:#333,stroke-width:2px,color:#fff
-    style METODO fill:#764ba2,stroke:#333,stroke-width:2px,color:#fff
-    style RESULT fill:#764ba2,stroke:#333,stroke-width:2px,color:#fff
-    style DISCUSION fill:#764ba2,stroke:#333,stroke-width:2px,color:#fff
-    style CONCLUSIONES fill:#764ba2,stroke:#333,stroke-width:2px,color:#fff
-    style PELICULA fill:#9c27b0,stroke:#333,stroke-width:2px,color:#fff
-    style T2DEF fill:#e8eaf6,stroke:#333,stroke-width:2px
-    style T2DIST fill:#f3e5f5,stroke:#333,stroke-width:2px
-    style T2DEBIL fill:#fff3e0,stroke:#333,stroke-width:2px
-    style T2FUERTE fill:#fff3e0,stroke:#333,stroke-width:2px
-    style T2DEBIL_R fill:#e8f5e9,stroke:#333,stroke-width:2px
-    style T2FUERTE_R fill:#ffebee,stroke:#333,stroke-width:2px
-            </div>
-        </div>
+  <div id="diagram-wrapper">
+    <div id="diagram-container">
+      <div class="mermaid">
+flowchart LR
+    %% =========================
+    %% TESIS (NODO FINAL)
+    %% =========================
+    TESIS["<div style='text-align:left'>
+      <b>Tesis</b><br/><br/>
+      Una plataforma nacional que fusione al SENA, las universidades públicas e industria tecnológica
+      puede combatir el desempleo juvenil y el déficit de talento digital en Colombia.
+    </div>"]
+
+    %% =========================
+    %% PREMISAS (1–6) — PÁRRAFOS ÍNTEGROS (P1–P4 tal cual nos diste)
+    %% =========================
+    P1["<div style='text-align:left'>
+      <b>Premisa 1 — MOOC </b><br/><br/>
+      Las plataformas de formación en línea como Coursera, desarrolladas con universidades y empresas como Google,
+     IBM y Meta, pueden completarse en 3 a 6 meses y tienen tasas de empleabilidad cercanas al 75% en los primeros 
+     meses tras obtener certificados profesionales. En Latinoamérica su costo promedio es de USD $49 mensuales, 
+     facilitando el acceso a formación tecnológica basada en habilidades demandadas por empresas que ya contratan 
+     por competencias en más del 90% de los casos.
+    </div>"]
+
+    P2["<div style='text-align:left'>
+      <b>Premisa 2 — Bootcamps de programación</b><br/><br/>
+     Los bootcamps en Colombia tienen empleabilidad entre 77% y 98% en menos de seis meses. Programas como 4Geeks Academy (95%)
+     y KeepCoding (98%) muestran alta inserción laboral en tecnología con formación intensiva de 3–4 meses. Iniciativas públicas
+     como Misión TIC y Talento Tech han capacitado a más de 200.000 personas, alineando su currículo a necesidades reales
+     del sector tecnológico.
+    </div>"]
+
+    P3["<div style='text-align:left'>
+      <b>Premisa 3 — SENA</b><br/><br/>
+     El SENA ofrece formación gratuita técnica (1 año) y tecnológica (2 años) en todo el país, con más del 80% de empleabilidad
+     en los primeros seis meses según datos institucionales. Inversiones como SENATIC buscan formar 68.000 técnicos en programación
+     con certificaciones de Google, AWS, Microsoft y Cisco, lo que aumenta la pertinencia laboral y el acceso en regiones apartadas.
+    </div>"]
+
+    P4["<div style='text-align:left'>
+      <b>Premisa 4 — Universidades públicas colombianas</b><br/><br/>
+     Los programas profesionales en universidades públicas tienen 85% de graduados empleados al año, con 70–75% trabajando en su campo.
+     La matrícula es cero o subsidiada, lo que reduce barreras económicas. Sin embargo, la formación tarda 5 años en promedio, 
+     dificultando una respuesta rápida al déficit de talento digital frente a modelos más ágiles de capacitación.
+    </div>"]
+
+    P5["<div style='text-align:left'>
+      <b>Premisa 5 — Desempleo juvenil (2025)</b><br/><br/>
+      En Colombia, la tasa de desocupación de la población joven (15–28 años) se ubicó en 14,8% (jun–ago 2025, DANE).
+      Además, existe una población significativa de jóvenes ‘nini’, lo que evidencia barreras de inserción.
+    </div>"]
+
+    P6["<div style='text-align:left'>
+      <b>Premisa 6 — Déficit de talento tecnológico</b><br/><br/>
+      El país enfrenta una brecha en TI: se estiman decenas de miles de desarrolladores/profesionales faltantes
+      para cubrir la demanda del sector digital en 2025.
+    </div>"]
+
+    %% =========================
+    %% CONCLUSIONES (ORDEN: C1, C2, C3)
+    %% =========================
+    C1["<div style='text-align:left'>
+      <b>Conclusión 1</b><br/><br/>
+      Los <b>modelos educativos alternativos</b> logran inserción más rápida y alineación inmediata con la demanda;
+      la vía profesional tradicional responde más lento al ritmo del mercado digital.
+    </div>"]
+
+    C2["<div style='text-align:left'>
+      <b>Conclusión 2</b><br/><br/>
+      Existe una desconexión estructural educación–industria: alto desempleo juvenil coexiste con un déficit de
+      talento tecnológico.
+    </div>"]
+
+    C3["<div style='text-align:left'>
+      <b>Conclusión 3</b><br/><br/>
+      Las iniciativas actuales (p. ej., SENA) son necesarias pero insuficientes por sí solas; se requiere una
+      plataforma nacional integrada (SENA + universidades públicas + industria).
+    </div>"]
+
+    %% =========================
+    %% CONEXIONES SOLICITADAS
+    %% =========================
+    %% 1,2,3,4 → C1
+    P1 --> C1
+    P2 --> C1
+    P3 --> C1
+    P4 --> C1
+
+    %% 5,6 → C2
+    P5 --> C2
+    P6 --> C2
+
+    %% 3,5,6 → C3
+    P3 --> C3
+    P5 --> C3
+    P6 --> C3
+
+    %% Conclusiones → Tesis
+    C1 --> TESIS
+    C2 --> TESIS
+    C3 --> TESIS
+
+    %% =========================
+    %% ESTILOS
+    %% =========================
+    classDef root fill:#1e3a8a,stroke:#333,stroke-width:3px,color:#fff;
+    classDef prem fill:#f6f8fc,stroke:#9ab,stroke-width:2px,color:#111;
+    classDef concl fill:#eefbf1,stroke:#58b06a,stroke-width:2px,color:#0b3d1f;
+
+    class TESIS root;
+    class P1,P2,P3,P4,P5,P6 prem;
+    class C1,C2,C3 concl;
+      </div>
     </div>
-    
-    <script>
-        mermaid.initialize({ 
-            startOnLoad: true, 
-            theme: 'default',
-            flowchart: {
-                useMaxWidth: false,
-                htmlLabels: true,
-                curve: 'basis'
-            }
-        });
-        
-        let scale = 1;
-        const scaleStep = 0.2;
-        const minScale = 0.5;
-        const maxScale = 3;
-        
-        function zoomIn() {
-            if (scale < maxScale) {
-                scale += scaleStep;
-                updateZoom();
-            }
-        }
-        
-        function zoomOut() {
-            if (scale > minScale) {
-                scale -= scaleStep;
-                updateZoom();
-            }
-        }
-        
-        function resetZoom() {
-            scale = 1;
-            updateZoom();
-            document.getElementById('diagram-wrapper').scrollTop = 0;
-            document.getElementById('diagram-wrapper').scrollLeft = 0;
-        }
-        
-        function updateZoom() {
-            document.getElementById('diagram-container').style.transform = `scale(${scale})`;
-        }
-        
-        // Drag to pan functionality
-        const wrapper = document.getElementById('diagram-wrapper');
-        let isDown = false;
-        let startX;
-        let startY;
-        let scrollLeft;
-        let scrollTop;
-        
-        wrapper.addEventListener('mousedown', (e) => {
-            isDown = true;
-            startX = e.pageX - wrapper.offsetLeft;
-            startY = e.pageY - wrapper.offsetTop;
-            scrollLeft = wrapper.scrollLeft;
-            scrollTop = wrapper.scrollTop;
-        });
-        
-        wrapper.addEventListener('mouseleave', () => {
-            isDown = false;
-        });
-        
-        wrapper.addEventListener('mouseup', () => {
-            isDown = false;
-        });
-        
-        wrapper.addEventListener('mousemove', (e) => {
-            if (!isDown) return;
-            e.preventDefault();
-            const x = e.pageX - wrapper.offsetLeft;
-            const y = e.pageY - wrapper.offsetTop;
-            const walkX = (x - startX) * 2;
-            const walkY = (y - startY) * 2;
-            wrapper.scrollLeft = scrollLeft - walkX;
-            wrapper.scrollTop = scrollTop - walkY;
-        });
-    </script>
+  </div>
+
+  <div class="legend">
+    <b>Leyenda</b> — Premisas (azul claro) → Conclusiones (verde) → Tesis (azul)
+  </div>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'default',
+      flowchart: { useMaxWidth: false, htmlLabels: true, curve: 'basis' }
+    });
+
+    let scale = 1, step = 0.2, min = 0.5, max = 2.2;
+    function apply() { document.getElementById('diagram-container').style.transform = `scale(${scale})`; }
+    function zoomIn(){ if(scale < max){ scale += step; apply(); } }
+    function zoomOut(){ if(scale > min){ scale -= step; apply(); } }
+    function resetZoom(){
+      scale = 1; apply();
+      const w = document.getElementById('diagram-wrapper');
+      w.scrollTop = 0; w.scrollLeft = 0;
+    }
+
+    // Drag to pan
+    const wrapper = document.getElementById('diagram-wrapper');
+    let isDown=false, startX=0, startY=0, sL=0, sT=0;
+    wrapper.addEventListener('mousedown', (e)=>{ isDown=true; startX=e.pageX - wrapper.offsetLeft; startY=e.pageY - wrapper.offsetTop; sL=wrapper.scrollLeft; sT=wrapper.scrollTop; });
+    wrapper.addEventListener('mouseleave', ()=>{ isDown=false; });
+    wrapper.addEventListener('mouseup', ()=>{ isDown=false; });
+    wrapper.addEventListener('mousemove', (e)=>{ if(!isDown) return; e.preventDefault(); const x=e.pageX - wrapper.offsetLeft; const y=e.pageY - wrapper.offsetTop; const walkX=(x-startX)*2; const walkY=(y-startY)*2; wrapper.scrollLeft = sL - walkX; wrapper.scrollTop = sT - walkY; });
+  </script>
 </body>
 </html>
