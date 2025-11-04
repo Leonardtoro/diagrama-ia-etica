@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Tesis y Premisas – Plataforma Nacional de Talento Digital</title>
+  <title>Tesis, Premisas, Argumentos y Conclusiones – Plataforma Nacional de Talento Digital</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
   <style>
-    :root { --primary:#1e3a8a; --ink:#222; --prem:#f6f8fc; --concl:#eefbf1; --root:#1e3a8a; }
+    :root { --primary:#1e3a8a; --ink:#222; --prem:#f6f8fc; --arg:#f1f5f9; --concl:#eefbf1; --root:#1e3a8a; }
     * { box-sizing: border-box; }
     body { margin:0; font-family: Arial, sans-serif; color: var(--ink); }
     #controls {
@@ -24,7 +24,7 @@
       width:100vw; height:100vh; overflow:auto; cursor:grab; background:#fff;
     }
     #diagram-wrapper:active { cursor:grabbing; }
-    #diagram-container { transform-origin: 0 0; transition: transform .1s; padding: 36px; min-width: 1100px; }
+    #diagram-container { transform-origin: 0 0; transition: transform .1s; padding: 36px; min-width: 1180px; }
     .legend {
       position: fixed; left: 10px; bottom: 10px; z-index: 900;
       background:#fff; border-radius:10px; padding:10px 12px; font-size:12px;
@@ -32,7 +32,10 @@
     }
     .legend b { color: var(--primary); }
     /* Mejor ancho/flujo de texto en Mermaid */
-    .mermaid .node rect, .mermaid .node .label foreignObject { max-width: 520px; }
+    .mermaid .node rect, .mermaid .node .label foreignObject { max-width: 560px; }
+    .mermaid .label p { margin: 0.25em 0; }
+    .source-list { margin-top: 10px; font-size: 12px; color: #333; line-height:1.35; }
+    .source-list i { color:#111; }
   </style>
 </head>
 <body>
@@ -56,53 +59,133 @@ flowchart LR
     </div>"]
 
     %% =========================
-    %% PREMISAS (1–6) — PÁRRAFOS ÍNTEGROS (P1–P4 tal cual nos diste)
+    %% PREMISAS (1–6) — TEXTO DEL USUARIO SIN MODIFICAR + CITAS APA
     %% =========================
     P1["<div style='text-align:left'>
       <b>Premisa 1 — MOOC </b><br/><br/>
       Las plataformas de formación en línea como Coursera, desarrolladas con universidades y empresas como Google,
-     IBM y Meta, pueden completarse en 3 a 6 meses y tienen tasas de empleabilidad cercanas al 75% en los primeros 
-     meses tras obtener certificados profesionales. En Latinoamérica su costo promedio es de USD $49 mensuales, 
-     facilitando el acceso a formación tecnológica basada en habilidades demandadas por empresas que ya contratan 
-     por competencias en más del 90% de los casos.
+      IBM y Meta, pueden completarse en 3 a 6 meses y tienen tasas de empleabilidad cercanas al 75% en los primeros
+      meses tras obtener certificados profesionales. En Latinoamérica su costo promedio es de USD $49 mensuales,
+      facilitando el acceso a formación tecnológica basada en habilidades demandadas por empresas que ya contratan
+      por competencias en más del 90% de los casos.
+      <div class='source-list'>
+        <i>Referencias (APA):</i><br/>
+        Coursera. (2023, mayo 9). <i>Coursera’s latest learner outcomes report highlights the real-world impact of online learning</i>.
+         https://investor.coursera.com/news/news-details/2023/Courseras-Latest-Learner-Outcomes-Report-Highlights-the-Real-World-Impact-of-Online-Learning/default.aspx<br/>
+        Google. (s. f.). <i>Google Career Certificates</i>. https://grow.google/intl/es/google-career-certificates/<br/>
+        Coursera. (s. f.). <i>Certificados profesionales de Google</i>. 
+        https://www.coursera.org/professional-certificates/analisis-de-datos-de-google
+      </div>
     </div>"]
 
     P2["<div style='text-align:left'>
       <b>Premisa 2 — Bootcamps de programación</b><br/><br/>
-     Los bootcamps en Colombia tienen empleabilidad entre 77% y 98% en menos de seis meses. Programas como 4Geeks Academy (95%)
-     y KeepCoding (98%) muestran alta inserción laboral en tecnología con formación intensiva de 3–4 meses. Iniciativas públicas
-     como Misión TIC y Talento Tech han capacitado a más de 200.000 personas, alineando su currículo a necesidades reales
-     del sector tecnológico.
+      Los bootcamps en Colombia tienen empleabilidad entre 77% y 98% en menos de seis meses. Programas como 4Geeks Academy (95%)
+      y KeepCoding (98%) muestran alta inserción laboral en tecnología con formación intensiva de 3–4 meses. Iniciativas públicas
+      como Misión TIC y Talento Tech han capacitado a más de 200.000 personas, alineando su currículo a necesidades reales
+      del sector tecnológico.
+      <div class='source-list'>
+        <i>Referencias (APA):</i><br/>
+        4Geeks Academy. (s. f.). <i>Resultados y empleabilidad</i>. https://4geeksacademy.com/es/coding-campus/bootcamp-programacion-colombia<br/>
+        KeepCoding. (s. f.). <i>Empleabilidad</i>. https://keepcoding.io/nuestros-bootcamps/bootcamp-aprende-a-programar/<br/>
+        Ministerio TIC Colombia. (s. f.). <i>Talento Tech</i>. https://talentotech.gov.co/portal/<br/>
+        MinTIC. (2021). <i>Misión TIC 2022</i>. https://www.mintic.gov.co/
+      </div>
     </div>"]
 
     P3["<div style='text-align:left'>
       <b>Premisa 3 — SENA</b><br/><br/>
-     El SENA ofrece formación gratuita técnica (1 año) y tecnológica (2 años) en todo el país, con más del 80% de empleabilidad
-     en los primeros seis meses según datos institucionales. Inversiones como SENATIC buscan formar 68.000 técnicos en programación
-     con certificaciones de Google, AWS, Microsoft y Cisco, lo que aumenta la pertinencia laboral y el acceso en regiones apartadas.
+      El SENA ofrece formación gratuita técnica (1 año) y tecnológica (2 años) en todo el país, con más del 80% de empleabilidad
+      en los primeros seis meses según datos institucionales. Inversiones como SENATIC buscan formar 68.000 técnicos en programación
+      con certificaciones de Google, AWS, Microsoft y Cisco, lo que aumenta la pertinencia laboral y el acceso en regiones apartadas.
+      <div class='source-list'>
+        <i>Referencias (APA):</i><br/>
+        Ministerio TIC – Colombia. (s. f.). <i>SENATIC</i>. https://www.mintic.gov.co/senatic/<br/>
+        SENA. (s. f.). <i>Servicio Nacional de Aprendizaje</i>. https://www.sena.edu.co/es-co/Paginas/default.aspx<br/>
+        Organización Internacional del Trabajo (OIT). (2024). <i>Senatec llega a las regiones de Colombia</i>. 
+        https://www.ilo.org/es/resource/news/senatec-llega-las-regiones-de-colombia-con-el-mintic-sena-y-oit
+      </div>
     </div>"]
 
     P4["<div style='text-align:left'>
       <b>Premisa 4 — Universidades públicas colombianas</b><br/><br/>
-     Los programas profesionales en universidades públicas tienen 85% de graduados empleados al año, con 70–75% trabajando en su campo.
-     La matrícula es cero o subsidiada, lo que reduce barreras económicas. Sin embargo, la formación tarda 5 años en promedio, 
-     dificultando una respuesta rápida al déficit de talento digital frente a modelos más ágiles de capacitación.
+      Los programas profesionales en universidades públicas tienen 85% de graduados empleados al año, con 70–75% trabajando en su campo.
+      La matrícula es cero o subsidiada, lo que reduce barreras económicas. Sin embargo, la formación tarda 5 años en promedio,
+      dificultando una respuesta rápida al déficit de talento digital frente a modelos más ágiles de capacitación.
+      <div class='source-list'>
+        <i>Referencias (APA):</i><br/>
+        Ministerio de Educación Nacional – Colombia. (s. f.). <i>Observatorio Laboral para la Educación (OLE)</i>. 
+        https://www.mineducacion.gov.co/sistemasinfo/212301<br/>
+        Infobae. (2025, enero 24). <i>Las carreras universitarias más costosas de Colombia en 2025</i>. 
+        https://www.infobae.com/colombia/2025/01/24/las-carreras-universitarias-mas-costosas-de-colombia-en-2025-matriculas-que-superan-los-36-millones/<br/>
+        Universidad del Valle / USC (ej.). (s. f.). <i>Tarifas de ingeniería</i>. 
+        https://www.usc.edu.co/facultad-de-ingenieria/tarifas/
+      </div>
     </div>"]
 
     P5["<div style='text-align:left'>
       <b>Premisa 5 — Desempleo juvenil (2025)</b><br/><br/>
       En Colombia, la tasa de desocupación de la población joven (15–28 años) se ubicó en 14,8% (jun–ago 2025, DANE).
       Además, existe una población significativa de jóvenes ‘nini’, lo que evidencia barreras de inserción.
+      <div class='source-list'>
+        <i>Referencias (APA):</i><br/>
+        Departamento Administrativo Nacional de Estadística (DANE). (s. f.). <i>Mercado laboral de la juventud</i>. 
+        https://www.dane.gov.co/index.php/estadisticas-por-tema/mercado-laboral/mercado-laboral-de-la-juventud
+      </div>
     </div>"]
 
     P6["<div style='text-align:left'>
       <b>Premisa 6 — Déficit de talento tecnológico</b><br/><br/>
       El país enfrenta una brecha en TI: se estiman decenas de miles de desarrolladores/profesionales faltantes
       para cubrir la demanda del sector digital en 2025.
+      <div class='source-list'>
+        <i>Referencias (APA):</i><br/>
+        Fundación Corona. (s. f.). <i>Para el 2025 Colombia necesitaría más de 162.000 profesionales en TI</i>. 
+        https://www.fundacioncorona.org/
+      </div>
     </div>"]
 
     %% =========================
-    %% CONCLUSIONES (ORDEN: C1, C2, C3)
+    %% ARGUMENTOS (A1–A6) — PUENTES LÓGICOS (NUEVOS)
+    %% =========================
+    A1["<div style='text-align:left'>
+      <b>Argumento 1 — Eficiencia de contratación</b> <i>[deductivo]</i><br/><br/>
+      Si la duración es menor y las tasas de empleabilidad son altas (P1–P4), entonces los modelos alternativos
+      resultan más eficientes en contratación que la educación tradicional.
+    </div>"]
+
+    A2["<div style='text-align:left'>
+      <b>Argumento 2 — Costos y cobertura</b> <i>[deductivo]</i><br/><br/>
+      Dado que los costos de los modelos alternativos son significativamente menores que los de un pregrado tradicional (P1–P4),
+      estos pueden amplíar el acceso y la cobertura educativa.
+    </div>"]
+
+    A3["<div style='text-align:left'>
+      <b>Argumento 3 — Desalineación educación–industria</b> <i>[inductivo]</i><br/><br/>
+      La coexistencia de alto desempleo juvenil (P5) y déficit de talento tecnológico (P6) sugiere una desconexión
+      entre la formación ofrecida y las demandas reales del sector.
+    </div>"]
+
+    A4["<div style='text-align:left'>
+      <b>Argumento 4 — Plataforma integrada y empleabilidad</b> <i>[inductivo]</i><br/><br/>
+      Si las iniciativas vigentes aún no cierran la brecha (P3, P5, P6), es probable que una plataforma nacional integrada
+      mejore la empleabilidad juvenil al alinear formación y demanda.
+    </div>"]
+
+    A5["<div style='text-align:left'>
+      <b>Argumento 5 — Aprovechamiento de infraestructura</b> <i>[inductivo]</i><br/><br/>
+      Si existe infraestructura educativa pública (SENA y universidades) y una demanda tecnológica insatisfecha (P3, P6),
+      entonces articularlas reduce costos y tiempos frente a crear nuevas estructuras.
+    </div>"]
+
+    A6["<div style='text-align:left'>
+      <b>Argumento 6 — Diseño curricular por universidades públicas</b> <i>[inductivo]</i><br/><br/>
+      Si las universidades públicas estudian sistemáticamente las necesidades de la industria y diseñan los cursos en consecuencia,
+      se garantiza pertinencia curricular, actualización continua y calidad.
+    </div>"]
+
+    %% =========================
+    %% CONCLUSIONES (C1, C2, C3) — C3 ACTUALIZADA
     %% =========================
     C1["<div style='text-align:left'>
       <b>Conclusión 1</b><br/><br/>
@@ -119,26 +202,40 @@ flowchart LR
     C3["<div style='text-align:left'>
       <b>Conclusión 3</b><br/><br/>
       Las iniciativas actuales (p. ej., SENA) son necesarias pero insuficientes por sí solas; se requiere una
-      plataforma nacional integrada (SENA + universidades públicas + industria).
+      plataforma nacional integrada en la que <b>las universidades públicas estudien las necesidades de la industria
+      y diseñen los cursos</b>, articuladas con el SENA y la industria para cerrar la brecha de talento.
     </div>"]
 
     %% =========================
-    %% CONEXIONES SOLICITADAS
+    %% CONEXIONES — Premisas → Argumentos → Conclusiones → Tesis
     %% =========================
-    %% 1,2,3,4 → C1
-    P1 --> C1
-    P2 --> C1
-    P3 --> C1
-    P4 --> C1
 
-    %% 5,6 → C2
-    P5 --> C2
-    P6 --> C2
+    %% Para C1 (eficiencia y costos/cobertura)
+    P1 --> A1
+    P2 --> A1
+    P3 --> A1
+    P4 --> A1
+    P1 --> A2
+    P2 --> A2
+    P3 --> A2
+    P4 --> A2
+    A1 --> C1
+    A2 --> C1
 
-    %% 3,5,6 → C3
-    P3 --> C3
-    P5 --> C3
-    P6 --> C3
+    %% Para C2 (desalineación)
+    P5 --> A3
+    P6 --> A3
+    A3 --> C2
+
+    %% Para C3 (plataforma integrada + universidades diseñan cursos)
+    P3 --> A4
+    P5 --> A4
+    P6 --> A4
+    P3 --> A5
+    P6 --> A5
+    A4 --> C3
+    A5 --> C3
+    A6 --> C3
 
     %% Conclusiones → Tesis
     C1 --> TESIS
@@ -150,17 +247,19 @@ flowchart LR
     %% =========================
     classDef root fill:#1e3a8a,stroke:#333,stroke-width:3px,color:#fff;
     classDef prem fill:#f6f8fc,stroke:#9ab,stroke-width:2px,color:#111;
+    classDef arg fill:#f1f5f9,stroke:#aab4c3,stroke-width:2px,color:#111;
     classDef concl fill:#eefbf1,stroke:#58b06a,stroke-width:2px,color:#0b3d1f;
 
     class TESIS root;
     class P1,P2,P3,P4,P5,P6 prem;
+    class A1,A2,A3,A4,A5,A6 arg;
     class C1,C2,C3 concl;
       </div>
     </div>
   </div>
 
   <div class="legend">
-    <b>Leyenda</b> — Premisas (azul claro) → Conclusiones (verde) → Tesis (azul)
+    <b>Leyenda</b> — Premisas (azul claro) → <span style="color:#111">Argumentos</span> (gris) → Conclusiones (verde) → Tesis (azul)
   </div>
 
   <script>
